@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>One Piece Squad Travel</title>
+    <title>Celebes Tour And Treavel</title>
     <link rel="icon" type="image/x-icon" href="logo.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -128,6 +128,158 @@
             font-size: 24px;
             cursor: pointer;
             color: white;
+        }
+
+        /* SIDEBAR UNTUK HP - MUNCUL DARI KIRI */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 280px;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--blue-dark) 100%);
+            box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+            z-index: 2000;
+            transition: left 0.4s ease;
+            padding: 80px 25px 30px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        
+        .sidebar.active {
+            left: 0;
+        }
+        
+        .sidebar ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 12px 15px;
+            display: block;
+            border-radius: 10px;
+            transition: all 0.3s;
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .sidebar ul li a:hover {
+            background: var(--accent);
+            padding-left: 25px;
+            color: var(--primary);
+        }
+        
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sidebar-logo img {
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            border: 2px solid var(--accent);
+        }
+        
+        .sidebar-logo-text {
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            line-height: 1.3;
+        }
+        
+        .sidebar-logo-subtext {
+            font-size: 9px;
+            opacity: 0.8;
+            color: white;
+        }
+        
+        .close-sidebar {
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .close-sidebar:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+        
+        .sidebar-contact {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .sidebar-contact h4 {
+            color: white;
+            font-size: 14px;
+            margin-bottom: 12px;
+            opacity: 0.8;
+        }
+        
+        .sidebar-contact a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding: 10px 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .sidebar-contact a:hover {
+            background: var(--secondary);
+            transform: translateX(5px);
+        }
+        
+        .sidebar-contact a i {
+            font-size: 18px;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
         }
 
         /* HEADER */
@@ -534,7 +686,7 @@
             background: var(--accent);
         }
 
-        /* BUTTON GOOGLE DRIVE YANG DIPERBAIKI */
+        /* BUTTON GOOGLE DRIVE */
         .view-more-container {
             text-align: center;
             margin-top: 40px;
@@ -602,20 +754,6 @@
         
         .drive-btn i {
             font-size: 24px;
-        }
-        
-        .view-more-container p.info {
-            margin-top: 15px;
-            font-size: 14px;
-            color: #666;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        
-        .view-more-container p.info i {
-            color: var(--primary);
         }
 
         /* RUTE SECTION */
@@ -744,26 +882,6 @@
             border: 1px solid var(--blue-light);
         }
         
-        .list-box:nth-child(1) {
-            border-left-color: #0b4f9c;
-        }
-        
-        .list-box:nth-child(2) {
-            border-left-color: #0b4f9c;
-        }
-        
-        .list-box:nth-child(3) {
-            border-left-color: #0b4f9c;
-        }
-        
-        .list-box:nth-child(4) {
-            border-left-color: #0b4f9c;
-        }
-        
-        .list-box:nth-child(5) {
-            border-left-color: #0b4f9c;
-        }
-        
         .list-box::before {
             content: '';
             position: absolute;
@@ -815,43 +933,6 @@
             width: 40px;
             text-align: center;
             color: white;
-        }
-
-        /* WHATSAPP BUTTON */
-        .wa-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-top: 30px;
-        }
-        
-        .wa-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 15px 20px;
-            background: var(--secondary);
-            color: white;
-            text-decoration: none;
-            font-size: 18px;
-            border-radius: 10px;
-            font-weight: bold;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
-            cursor: pointer;
-            border: 2px solid transparent;
-        }
-        
-        .wa-btn:hover {
-            background: #20b858;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
-            border-color: var(--accent);
-        }
-        
-        .wa-icon {
-            font-size: 24px;
         }
 
         /* MAP */
@@ -1077,34 +1158,6 @@
             font-size: 30px;
         }
 
-        /* QR CODE MODAL */
-        .qr-modal-content {
-            text-align: center;
-            max-width: 300px;
-        }
-        
-        .qr-code {
-            width: 200px;
-            height: 200px;
-            margin: 20px auto;
-            border: 2px solid var(--blue-light);
-            border-radius: 10px;
-            padding: 10px;
-            background: white;
-        }
-        
-        .qr-code img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-        
-        .qr-instruction {
-            margin-top: 15px;
-            color: #666;
-            font-size: 14px;
-        }
-
         /* FOOTER */
         footer {
             background: var(--primary);
@@ -1286,21 +1339,9 @@
         }
         
         @media (max-width: 768px) {
+            /* Sembunyikan navbar desktop, tampilkan menu hamburger */
             nav ul {
                 display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background: var(--primary);
-                flex-direction: column;
-                padding: 20px;
-                text-align: center;
-                box-shadow: 0 5px 10px rgba(0,0,0,0.2);
-            }
-            
-            nav ul.active {
-                display: flex;
             }
             
             .mobile-menu {
@@ -1425,21 +1466,66 @@
 </head>
 <body>
 
+    <!-- OVERLAY UNTUK SIDEBAR -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- SIDEBAR UNTUK HP - MUNCUL DARI KIRI -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <img src="logo.jpg" alt="Celebes Tour And Treavel Logo">
+                <div>
+                    <div class="sidebar-logo-text">Celebes Tour And Treavel</div>
+                    <div class="sidebar-logo-subtext">Travel Terpercaya di Sulteng</div>
+                </div>
+            </div>
+            <div class="close-sidebar" id="closeSidebar">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+        
+        <ul>
+            <li><a href="#profil"><i class="fas fa-building" style="margin-right: 12px;"></i> Profil</a></li>
+            <li><a href="#alasan"><i class="fas fa-question-circle" style="margin-right: 12px;"></i> Alasan Memilih</a></li>
+            <li><a href="#sosmed"><i class="fas fa-share-alt" style="margin-right: 12px;"></i> Sosial Media</a></li>
+            <li><a href="#armada"><i class="fas fa-truck" style="margin-right: 12px;"></i> Armada</a></li>
+            <li><a href="#rute"><i class="fas fa-route" style="margin-right: 12px;"></i> Rute</a></li>
+            <li><a href="#layanan"><i class="fas fa-concierge-bell" style="margin-right: 12px;"></i> Layanan</a></li>
+            <li><a href="#kontak"><i class="fas fa-phone-alt" style="margin-right: 12px;"></i> Kontak</a></li>
+        </ul>
+        
+        <div class="sidebar-contact">
+            <h4><i class="fas fa-headset"></i> Hubungi Kami</h4>
+            <a href="https://wa.me/6282188862337" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                Admin 1: 0821-8886-2337
+            </a>
+            <a href="https://wa.me/6282346074446" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                Admin 2: 0823-4607-4446
+            </a>
+            <a href="https://maps.google.com/?q=Jl. Puenjidi, BTN Taman Ria Estate, Kavling Salak No. 1" target="_blank">
+                <i class="fas fa-map-marker-alt"></i>
+                Lihat Lokasi di Maps
+            </a>
+        </div>
+    </div>
+
     <!-- NAVBAR -->
     <nav id="navbar">
         <div class="logo-container">
-            <img src="logo.jpg" alt="One Piece Squad Travel Logo" class="logo-image">
+            <img src="logo.jpg" alt="Celebes Tour And Treavel Logo" class="logo-image">
             <div class="logo-text">
-                One Piece Squad Travel
+                Celebes Tour And Treavel
                 <span class="logo-subtext">Travel Terpercaya di Sulawesi Tengah</span>
             </div>
         </div>
         
-        <div class="mobile-menu">
+        <div class="mobile-menu" id="mobileMenu">
             <i class="fas fa-bars"></i>
         </div>
         
-        <ul>
+        <ul id="desktopNav">
             <li><a href="#profil">Profil</a></li>
             <li><a href="#alasan">Alasan Memilih</a></li>
             <li><a href="#sosmed">Sosial Media</a></li>
@@ -1452,12 +1538,12 @@
 
     <!-- HEADER -->
     <header>
-        <h1>One Piece Squad Travel</h1>
+        <h1>Celebes Tour And Treavel</h1>
         <p>Travel Antar Kota – Sulawesi Tengah & Sekitarnya</p>
         <button class="header-btn" id="pesanSekarang">Pesan Sekarang</button>
     </header>
 
-    <!-- PROFIL - DIKECILKAN -->
+    <!-- PROFIL -->
     <section id="profil">
         <div class="section-title">
             <h2>Profil Travel</h2>
@@ -1466,7 +1552,7 @@
         <div class="profil-content">
             <div class="profil-text">
                 <p>
-                    One Piece Squad Travel adalah jasa transportasi terpercaya di Sulawesi Tengah yang menyediakan layanan travel antar kota dengan armada nyaman, driver berpengalaman, dan jadwal keberangkatan fleksibel. 
+                    Celebes Tour And Treavel adalah jasa transportasi terpercaya di Sulawesi Tengah yang menyediakan layanan travel antar kota dengan armada nyaman, driver berpengalaman, dan jadwal keberangkatan fleksibel. 
                 </p>
                 <p>
                     Kami berfokus pada kenyamanan, ketepatan waktu, dan pelayanan terbaik untuk perjalanan Anda.
@@ -1482,7 +1568,7 @@
     <!-- ALASAN MEMILIH -->
     <section id="alasan">
         <div class="section-title">
-            <h2>Kenapa Memilih One Piece Squad Travel?</h2>
+            <h2>Kenapa Memilih Celebes Tour And Treavel?</h2>
         </div>
         
         <div class="section-subtitle">
@@ -1578,7 +1664,7 @@
                     <i class="fab fa-facebook-f"></i>
                 </div>
                 <h3>Facebook</h3>
-                <p>One Piece Squad Travel</p>
+                <p>Celebes Tour And Treavel</p>
                 <a href="https://www.facebook.com/share/1D7D9u1v9w/" class="follow-btn" target="_blank">
                     Follow
                 </a>
@@ -1596,7 +1682,6 @@
             <p>Armada kami yang nyaman, bersih, dan terawat siap mengantarkan Anda ke tujuan dengan aman.</p>
         </div>
         
-        <!-- SLIDER ARMADA -->
         <div class="slider-container">
             <div class="slider" id="slider">
                 <div class="slide">
@@ -1645,15 +1730,10 @@
             </button>
         </div>
         
-        <div class="slider-dots" id="sliderDots">
-            <!-- Dots akan di-generate oleh JavaScript -->
-        </div>
+        <div class="slider-dots" id="sliderDots"></div>
 
-        <!-- BUTTON GOOGLE DRIVE YANG BAGUS -->
         <div class="view-more-container">
             <h3>Galeri Lengkap</h3>
-           
-            
             <a href="https://drive.google.com/drive/folders/1kWyIh-D3TB5cZqRWCqC0xi5lJD531Pr4?usp=drive_link" 
                class="drive-btn" 
                target="_blank" 
@@ -1661,8 +1741,6 @@
                 <i class="fab fa-google-drive"></i>
                 Buka Galeri di Google Drive
             </a>
-            
-            
         </div>
     </section>
 
@@ -1678,44 +1756,32 @@
 
         <div class="route-container">
             <div class="route-item">
-                <div class="route-icon">
-                    <i class="fas fa-route"></i>
-                </div>
+                <div class="route-icon"><i class="fas fa-route"></i></div>
                 <h3>Poso – Palu PP</h3>
                 <p>Perjalanan pulang pergi</p>
             </div>
             <div class="route-item">
-                <div class="route-icon">
-                    <i class="fas fa-route"></i>
-                </div>
+                <div class="route-icon"><i class="fas fa-route"></i></div>
                 <h3>Palu – Morowali PP</h3>
                 <p>Perjalanan pulang pergi</p>
             </div>
             <div class="route-item">
-                <div class="route-icon">
-                    <i class="fas fa-route"></i>
-                </div>
+                <div class="route-icon"><i class="fas fa-route"></i></div>
                 <h3>Palu – Luwuk PP</h3>
                 <p>Perjalanan pulang pergi</p>
             </div>
             <div class="route-item">
-                <div class="route-icon">
-                    <i class="fas fa-route"></i>
-                </div>
+                <div class="route-icon"><i class="fas fa-route"></i></div>
                 <h3>Palu – Makassar PP</h3>
                 <p>Perjalanan pulang pergi</p>
             </div>
             <div class="route-item">
-                <div class="route-icon">
-                    <i class="fas fa-route"></i>
-                </div>
+                <div class="route-icon"><i class="fas fa-route"></i></div>
                 <h3>Palu – Gorontalo PP</h3>
                 <p>Perjalanan pulang pergi</p>
             </div>
             <div class="route-item">
-                <div class="route-icon">
-                    <i class="fas fa-route"></i>
-                </div>
+                <div class="route-icon"><i class="fas fa-route"></i></div>
                 <h3>Palu – Toli-Toli PP</h3>
                 <p>Perjalanan pulang pergi</p>
             </div>
@@ -1727,23 +1793,17 @@
         
         <div class="schedule-container">
             <div class="schedule-item">
-                <div class="schedule-icon">
-                    <i class="fas fa-sun"></i>
-                </div>
+                <div class="schedule-icon"><i class="fas fa-sun"></i></div>
                 <h3>Pagi</h3>
                 <p>09.00 WITA</p>
             </div>
             <div class="schedule-item">
-                <div class="schedule-icon">
-                    <i class="fas fa-cloud-sun"></i>
-                </div>
+                <div class="schedule-icon"><i class="fas fa-cloud-sun"></i></div>
                 <h3>Sore</h3>
                 <p>16.00 WITA</p>
             </div>
             <div class="schedule-item">
-                <div class="schedule-icon">
-                    <i class="fas fa-moon"></i>
-                </div>
+                <div class="schedule-icon"><i class="fas fa-moon"></i></div>
                 <h3>Malam</h3>
                 <p>21.00 WITA</p>
             </div>
@@ -1762,39 +1822,29 @@
 
         <div class="list-container">
             <div class="list-box" data-service="Travel Reguler (antar kota)">
-                <div class="list-icon">
-                    <i class="fas fa-bus"></i>
-                </div>
+                <div class="list-icon"><i class="fas fa-bus"></i></div>
                 <div>Travel Reguler (antar kota)</div>
             </div>
             <div class="list-box" data-service="Charter / Carter Kendaraan">
-                <div class="list-icon">
-                    <i class="fas fa-car-alt"></i>
-                </div>
+                <div class="list-icon"><i class="fas fa-car-alt"></i></div>
                 <div>Charter / Carter Kendaraan</div>
             </div>
             <div class="list-box" data-service="Rental Mobil">
-                <div class="list-icon">
-                    <i class="fas fa-car"></i>
-                </div>
+                <div class="list-icon"><i class="fas fa-car"></i></div>
                 <div>Rental Mobil</div>
             </div>
             <div class="list-box" data-service="Pengiriman Barang / Paket">
-                <div class="list-icon">
-                    <i class="fas fa-box"></i>
-                </div>
+                <div class="list-icon"><i class="fas fa-box"></i></div>
                 <div>Pengiriman Barang / Paket</div>
             </div>
             <div class="list-box" data-service="Penjemputan & Pengantaran Penumpang">
-                <div class="list-icon">
-                    <i class="fas fa-map-marker-alt"></i>
-                </div>
+                <div class="list-icon"><i class="fas fa-map-marker-alt"></i></div>
                 <div>Penjemputan & Pengantaran Penumpang</div>
             </div>
         </div>
     </section>
 
-    <!-- KONTAK SECTION (DIPERBAIKI) -->
+    <!-- KONTAK -->
     <section id="kontak">
         <div class="section-title">
             <h2>Kontak & Pemesanan</h2>
@@ -1805,9 +1855,7 @@
         </div>
         
         <div class="contact-box">
-            <div class="contact-icon">
-                <i class="fas fa-map-marker-alt"></i>
-            </div>
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
             <div>
                 <strong>Alamat:</strong><br>
                 Jl. Puenjidi, BTN Taman Ria Estate, Kavling Salak No. 1  
@@ -1824,9 +1872,8 @@
             loading="lazy" 
             referrerpolicy="no-referrer-when-downgrade"
             title="Lokasi Travel One Piece Squad Palu">
-    </iframe>
+            </iframe>
         </div>
-        
     </section>
 
     <!-- MODAL PEMILIHAN LAYANAN -->
@@ -1842,11 +1889,6 @@
                     <div class="service-details">
                         <strong>Travel Reguler (antar kota)</strong>
                         <p>Perjalanan reguler antar kota dengan jadwal tetap</p>
-                        <div class="service-features">
-                            <span class="feature-tag"><i class="fas fa-clock"></i> Jadwal Tetap</span>
-                            <span class="feature-tag"><i class="fas fa-users"></i> Berbagi Kursi</span>
-                            <span class="feature-tag"><i class="fas fa-money-bill-wave"></i> Terjangkau</span>
-                        </div>
                     </div>
                 </div>
                 <div class="service-option" data-service="Charter / Carter Kendaraan">
@@ -1854,11 +1896,6 @@
                     <div class="service-details">
                         <strong>Charter / Carter Kendaraan</strong>
                         <p>Sewa kendaraan dengan driver untuk keperluan pribadi</p>
-                        <div class="service-features">
-                            <span class="feature-tag"><i class="fas fa-user-tie"></i> Driver Professional</span>
-                            <span class="feature-tag"><i class="fas fa-map"></i> Rute Fleksibel</span>
-                            <span class="feature-tag"><i class="fas fa-car"></i> Eksklusif</span>
-                        </div>
                     </div>
                 </div>
                 <div class="service-option" data-service="Rental Mobil">
@@ -1866,11 +1903,6 @@
                     <div class="service-details">
                         <strong>Rental Mobil</strong>
                         <p>Penyewaan mobil tanpa driver</p>
-                        <div class="service-features">
-                            <span class="feature-tag"><i class="fas fa-key"></i> Lepas Kunci</span>
-                            <span class="feature-tag"><i class="fas fa-calendar"></i> Harian/Mingguan</span>
-                            <span class="feature-tag"><i class="fas fa-shield-alt"></i> Asuransi</span>
-                        </div>
                     </div>
                 </div>
                 <div class="service-option" data-service="Pengiriman Barang / Paket">
@@ -1878,11 +1910,6 @@
                     <div class="service-details">
                         <strong>Pengiriman Barang / Paket</strong>
                         <p>Layanan pengiriman barang dan paket ke berbagai tujuan</p>
-                        <div class="service-features">
-                            <span class="feature-tag"><i class="fas fa-shipping-fast"></i> Cepat & Aman</span>
-                            <span class="feature-tag"><i class="fas fa-weight-hanging"></i> Berbagai Ukuran</span>
-                            <span class="feature-tag"><i class="fas fa-truck-loading"></i> Door to Door</span>
-                        </div>
                     </div>
                 </div>
                 <div class="service-option" data-service="Penjemputan & Pengantaran Penumpang">
@@ -1890,11 +1917,6 @@
                     <div class="service-details">
                         <strong>Penjemputan & Pengantaran</strong>
                         <p>Jemput dan antar penumpang dari/ke lokasi tertentu</p>
-                        <div class="service-features">
-                            <span class="feature-tag"><i class="fas fa-home"></i> Jemput di Lokasi</span>
-                            <span class="feature-tag"><i class="fas fa-plane"></i> Bandara/Stasiun</span>
-                            <span class="feature-tag"><i class="fas fa-hotel"></i> Hotel/Kantor</span>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -1927,21 +1949,6 @@
         </div>
     </div>
 
-    <!-- MODAL QR CODE -->
-    <div class="modal" id="qrModal">
-        <div class="modal-content qr-modal-content">
-            <div class="modal-header">
-                <h3 class="modal-title" id="qrModalTitle">Scan QR Code WhatsApp</h3>
-                <span class="close-qr-modal">&times;</span>
-            </div>
-            <div class="qr-code">
-                <!-- Ganti dengan QR code WhatsApp Anda -->
-                <img src="whatsapp-qr-placeholder.jpg" alt="QR Code WhatsApp">
-            </div>
-            <p class="qr-instruction">Buka WhatsApp > Tap ikon ⋮ > WhatsApp Web > Scan kode QR di atas</p>
-        </div>
-    </div>
-
     <!-- FLOATING WHATSAPP -->
     <div class="floating-wa" id="floatingWa">
         <i class="fab fa-whatsapp"></i>
@@ -1951,36 +1958,20 @@
     <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <h3>One Piece Squad Travel</h3>
+                <h3>Celebes Tour And Treavel</h3>
                 <p>Layanan travel terpercaya di Sulawesi Tengah dengan armada nyaman dan driver berpengalaman.</p>
                 <div class="social-links">
-                    <a href="https://www.facebook.com/share/1D7D9u1v9w/" class="social-link" target="_blank">
-                        <i class="fab fa-facebook-f"></i>
-                    </a>
-                    <a href="https://www.instagram.com/piecesquad2025?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="social-link" target="_blank">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="https://vm.tiktok.com/ZSH3vLpH9PnyP-LQ2ZL/" class="social-link" target="_blank">
-                        <i class="fab fa-tiktok"></i>
-                    </a>
+                    <a href="https://www.facebook.com/share/1D7D9u1v9w/" class="social-link" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/piecesquad2025?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="social-link" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://vm.tiktok.com/ZSH3vLpH9PnyP-LQ2ZL/" class="social-link" target="_blank"><i class="fab fa-tiktok"></i></a>
                 </div>
             </div>
                 
             <div class="footer-section">
                 <h3>Kontak Kami</h3>
-                <a href="https://wa.me/6282188862337" class="contact-link" target="_blank">
-                    <i class="fab fa-whatsapp"></i>
-                    Admin 1
-                </a>
-                <a href="https://wa.me/6282346074446" class="contact-link" target="_blank">
-                    <i class="fab fa-whatsapp"></i>
-                    Admin 2
-                </a>
-                <a href="https://maps.google.com/?q=Jl. Puenjidi, BTN Taman Ria Estate, Kavling Salak No. 1, Kel. Kabonena, Kec. Ulujadi, Palu Barat, Kota Palu" class="contact-link" target="_blank">
-                    <i class="fas fa-map-marker-alt"></i>
-                    Lihat di Google Maps
-                </a>
-                
+                <a href="https://wa.me/6282188862337" class="contact-link" target="_blank"><i class="fab fa-whatsapp"></i> Admin 1</a>
+                <a href="https://wa.me/6282346074446" class="contact-link" target="_blank"><i class="fab fa-whatsapp"></i> Admin 2</a>
+                <a href="https://maps.google.com/?q=Jl. Puenjidi, BTN Taman Ria Estate, Kavling Salak No. 1" class="contact-link" target="_blank"><i class="fas fa-map-marker-alt"></i> Lihat di Google Maps</a>
             </div>
             
             <div class="footer-section">
@@ -1998,7 +1989,7 @@
         </div>
         
         <div class="footer-bottom">
-            © 2025 One Piece Squad Travel – Semua Hak Dilindungi
+            © 2025 Celebes Tour And Treavel – Semua Hak Dilindungi
         </div>
     </footer>
 
@@ -2013,19 +2004,64 @@
             }
         });
         
-        // Mobile menu toggle
-        const mobileMenu = document.querySelector('.mobile-menu');
-        const navMenu = document.querySelector('nav ul');
+        // Sidebar functionality - MUNCUL DARI KIRI
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeSidebar = document.getElementById('closeSidebar');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
         
+        // Open sidebar
         mobileMenu.addEventListener('click', function() {
-            navMenu.classList.toggle('active');
+            sidebar.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
         });
         
-        // Close mobile menu when clicking on a link
-        const navLinks = document.querySelectorAll('nav ul li a');
-        navLinks.forEach(link => {
-            link.addEventListener('click', function() {
-                navMenu.classList.remove('active');
+        // Close sidebar
+        closeSidebar.addEventListener('click', function() {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+        
+        overlay.addEventListener('click', function() {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+        
+        // Close sidebar when clicking on a link
+        const sidebarLinks = document.querySelectorAll('.sidebar ul li a');
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    sidebar.classList.remove('active');
+                    overlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Smooth scrolling untuk desktop navbar
+        const desktopNavLinks = document.querySelectorAll('#desktopNav a');
+        desktopNavLinks.forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
             });
         });
         
@@ -2039,7 +2075,6 @@
         let currentSlide = 0;
         const totalSlides = slides.length;
         
-        // Create dots
         for (let i = 0; i < totalSlides; i++) {
             const dot = document.createElement('div');
             dot.classList.add('dot');
@@ -2050,95 +2085,55 @@
         
         const dots = document.querySelectorAll('.dot');
         
-        // Function to go to specific slide
         function goToSlide(slideIndex) {
             currentSlide = slideIndex;
             updateSlider();
         }
         
-        // Function to update slider position and active dot
         function updateSlider() {
             slider.style.transform = `translateX(-${currentSlide * 100}%)`;
-            
-            // Update active dot
             dots.forEach((dot, index) => {
                 dot.classList.toggle('active', index === currentSlide);
             });
         }
         
-        // Next slide
         function nextSlide() {
             currentSlide = (currentSlide + 1) % totalSlides;
             updateSlider();
         }
         
-        // Previous slide
         function prevSlide() {
             currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
             updateSlider();
         }
         
-        // Event listeners for buttons
         prevBtn.addEventListener('click', prevSlide);
         nextBtn.addEventListener('click', nextSlide);
-        
-        // Auto slide every 5 seconds
         setInterval(nextSlide, 5000);
         
         // Modal functionality
         const pesanSekarangBtn = document.getElementById('pesanSekarang');
         const pesanModal = document.getElementById('pesanModal');
         const adminModal = document.getElementById('adminModal');
-        const qrModal = document.getElementById('qrModal');
         const closeModal = document.querySelector('.close-modal');
         const closeAdminModal = document.querySelector('.close-admin-modal');
-        const closeQrModal = document.querySelector('.close-qr-modal');
         const serviceOptions = document.querySelectorAll('.service-option');
         const adminOptions = document.querySelectorAll('.admin-option');
         const listBoxes = document.querySelectorAll('.list-box[data-service]');
         const floatingWa = document.getElementById('floatingWa');
-        const showAdmin1QR = document.getElementById('showAdmin1QR');
-        const showAdmin2QR = document.getElementById('showAdmin2QR');
         
         let selectedService = "";
         
-        // Open modal when "Pesan Sekarang" is clicked
-        pesanSekarangBtn.addEventListener('click', function() {
-            pesanModal.style.display = 'flex';
+        pesanSekarangBtn.addEventListener('click', () => pesanModal.style.display = 'flex');
+        floatingWa.addEventListener('click', () => pesanModal.style.display = 'flex');
+        closeModal.addEventListener('click', () => pesanModal.style.display = 'none');
+        closeAdminModal.addEventListener('click', () => adminModal.style.display = 'none');
+        
+        window.addEventListener('click', (event) => {
+            if (event.target === pesanModal) pesanModal.style.display = 'none';
+            if (event.target === adminModal) adminModal.style.display = 'none';
         });
         
-        // Floating WhatsApp click handler
-        floatingWa.addEventListener('click', function() {
-            pesanModal.style.display = 'flex';
-        });
-        
-        // Close modals when X is clicked
-        closeModal.addEventListener('click', function() {
-            pesanModal.style.display = 'none';
-        });
-        
-        closeAdminModal.addEventListener('click', function() {
-            adminModal.style.display = 'none';
-        });
-        
-        closeQrModal.addEventListener('click', function() {
-            qrModal.style.display = 'none';
-        });
-        
-        // Close modals when clicking outside
-        window.addEventListener('click', function(event) {
-            if (event.target === pesanModal) {
-                pesanModal.style.display = 'none';
-            }
-            if (event.target === adminModal) {
-                adminModal.style.display = 'none';
-            }
-            if (event.target === qrModal) {
-                qrModal.style.display = 'none';
-            }
-        });
-        
-        // Handle service selection from modal
         serviceOptions.forEach(option => {
             option.addEventListener('click', function() {
                 selectedService = this.getAttribute('data-service');
@@ -2147,7 +2142,6 @@
             });
         });
         
-        // Handle service selection from list boxes
         listBoxes.forEach(box => {
             box.addEventListener('click', function() {
                 selectedService = this.getAttribute('data-service');
@@ -2155,7 +2149,6 @@
             });
         });
         
-        // Handle admin selection
         adminOptions.forEach(option => {
             option.addEventListener('click', function() {
                 const admin = this.getAttribute('data-admin');
@@ -2164,168 +2157,24 @@
             });
         });
         
-        // Show QR code for admin 1
-        showAdmin1QR.addEventListener('click', function() {
-            document.getElementById('qrModalTitle').textContent = "Scan QR Code Admin 1";
-            // Ganti dengan QR code Admin 1 yang sebenarnya
-            qrModal.style.display = 'flex';
-        });
-        
-        // Show QR code for admin 2
-        showAdmin2QR.addEventListener('click', function() {
-            document.getElementById('qrModalTitle').textContent = "Scan QR Code Admin 2";
-            // Ganti dengan QR code Admin 2 yang sebenarnya
-            qrModal.style.display = 'flex';
-        });
-        
-        // Function to redirect to WhatsApp with pre-filled message
         function redirectToWhatsApp(service, admin) {
-            let phoneNumber = "";
-            if (admin === "admin1") {
-                phoneNumber = "6282188862337";
-            } else {
-                phoneNumber = "6282346074446";
-            }
-            
-            let message = "";
-            
-            // Template pesan berdasarkan jenis layanan
-            switch(service) {
-                case "Travel Reguler (antar kota)":
-                    message = `Assalamualaikum admin One Piece Squad Travel,
-Saya ingin memesan layanan Travel Reguler (antar kota).
+            let phoneNumber = admin === "admin1" ? "6282188862337" : "6282346074446";
+            let message = `Assalamualaikum admin Celebes Tour And Treavel,
+
+Saya ingin memesan layanan: ${service}
 
 Berikut data saya:
 
 Nama : 
+Alamat : 
+Nomor HP : 
 
-Rute : (contoh: Palu – Poso / Poso – Palu)
-
-Jadwal keberangkatan : (Pagi / Sore / Malam)
-
-Jumlah penumpang : 
-
-Titik jemput : 
-
-Mohon konfirmasi ketersediaan seat.
+Mohon informasi lebih lanjut.
 Terima kasih 🙏`;
-                    break;
-                    
-                case "Charter / Carter Kendaraan":
-                    message = `Assalamualaikum admin One Piece Squad Travel,
-Saya ingin menanyakan ketersediaan layanan Charter / Carter Kendaraan.
-
-Detail rencana perjalanan:
-
-Tujuan : 
-
-Tanggal berangkat : 
-
-Estimasi durasi penggunaan : 
-
-Jumlah penumpang : 
-
-Jenis kendaraan (jika ada permintaan khusus) : 
-
-Mohon info harga charter dan ketersediaan armada.
-Terima kasih 🙏`;
-                    break;
-                    
-                case "Rental Mobil":
-                    message = `Assalamualaikum admin One Piece Squad Travel,
-Saya ingin melakukan pemesanan Rental Mobil.
-
-Detail yang saya butuhkan:
-
-Jenis mobil : 
-
-Tanggal ambil : 
-
-Lama sewa : 
-
-Dengan driver / tanpa driver : 
-
-Lokasi penjemputan : 
-
-Mohon info ketersediaan unit dan harga rental.
-Terima kasih 🙏`;
-                    break;
-                    
-                case "Pengiriman Barang / Paket":
-                    message = `Assalamualaikum admin One Piece Squad Travel,
-Saya ingin mengirim barang/paket melalui One Piece Squad Travel.
-
-Detail paket:
-
-Jenis barang : 
-
-Berat (perkiraan) : 
-
-Dari (kota) : 
-
-Tujuan (kota) : 
-
-Nama pengirim : 
-
-Nama penerima : 
-
-Lokasi penjemputan barang : 
-
-Mohon info biaya dan jadwal pengiriman terdekat.
-Terima kasih 🙏`;
-                    break;
-                    
-                case "Penjemputan & Pengantaran Penumpang":
-                    message = `Assalamualaikum admin One Piece Squad Travel,
-Saya ingin memesan layanan Penjemputan & Pengantaran Penumpang.
-
-Berikut data saya:
-
-Nama : 
-
-Lokasi penjemputan : 
-
-Lokasi tujuan : 
-
-Waktu penjemputan : 
-
-Jumlah penumpang : 
-
-Mohon informasi harga dan ketersediaan.
-Terima kasih 🙏`;
-                    break;
-                    
-                default:
-                    message = `Assalamualaikum admin One Piece Squad Travel,
-Saya ingin mendapatkan informasi tentang layanan One Piece Squad Travel.
-
-Mohon informasi lebih lanjut mengenai layanan yang tersedia.
-Terima kasih 🙏`;
-            }
             
             const encodedMessage = encodeURIComponent(message);
-            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
-            
-            // Buka WhatsApp dengan template pesan
-            window.open(whatsappURL, '_blank');
+            window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
         }
-        
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-                
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
     </script>
 
 </body>
